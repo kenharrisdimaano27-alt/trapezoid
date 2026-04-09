@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abu Dhabi Architect Studio</title>
+  <style>
+    :root {
+      --bg1:#eaf4ff;
+      --bg2:#f7fbff;
+      --navy:#143a63;
+      --blue:#2d6cdf;
+      --green:#2aa676;
+      --red:#d94b4b;
+      --gold:#d6a227;
+      --sand:#f2e3c6;
+      --silver:#dfe9f6;
+      --ink:#233142;
+      --muted:#617187;
+      --card:#ffffff;
+      --shadow:0 10px 28px rgba(20,58,99,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+    .app{
+      max-width:1280px;
+      margin:0 auto;
+      padding:22px;
+    }
+    .screen{display:none}
+    .screen.active{display:block}
+    .hero{
+      background:linear-gradient(135deg,#143a63,#255792 55%, #3774c6);
+      color:#fff;
+      border-radius:30px;
+      padding:28px 32px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before,.hero:after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+    .hero:before{width:220px;height:220px;right:-60px;top:-40px}
+    .hero:after{width:140px;height:140px;right:180px;bottom:-50px}
+    h1,h2,h3,p{margin:0}
+    .subtitle{margin-top:8px;color:#dce9ff;font-size:1.08rem}
+    .grid{display:grid;gap:18px}
+    .top-grid{grid-template-columns:1.2fr .8fr;margin-top:20px}
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    label{font-weight:700;display:block;margin-bottom:8px}
+    select,input[type="number"],input[type="text"]{
+      width:100%;padding:14px 16px;border:2px solid #d7e3f3;border-radius:16px;font-size:1rem;
+      background:#fff; color:var(--ink);
+    }
+    button{
+      border:none;border-radius:16px;padding:14px 18px;font-size:1rem;font-weight:700;cursor:pointer;
+      transition:.2s transform,.2s opacity,.2s background;
+    }
+    button:hover{transform:translateY(-1px)}
+    .primary{background:var(--blue);color:#fff}
+    .secondary{background:#edf4ff;color:var(--navy)}
+    .success{background:var(--green);color:#fff}
+    .warning{background:var(--gold);color:#fff}
+    .danger{background:var(--red);color:#fff}
+    .muted{font-size:.95rem;color:var(--muted)}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:999px;font-weight:700}
+    .progress-wrap{margin:20px 0 14px}
+    .progress-track{height:18px;background:#dce8f8;border-radius:999px;overflow:hidden;position:relative}
+    .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+    .progress-steps{display:flex;justify-content:space-between;margin-top:10px;gap:8px}
+    .pill{flex:1;text-align:center;background:#eef4fc;border:2px solid #d7e3f3;border-radius:999px;padding:8px 10px;font-weight:700;color:var(--muted)}
+    .pill.done{background:#e8fbf3;border-color:#b7ead5;color:var(--green)}
+    .level-grid{grid-template-columns:repeat(3,1fr)}
+    .level-card{padding:24px;border-radius:24px;color:#fff;position:relative;overflow:hidden;min-height:210px}
+    .level-card h3{font-size:1.45rem;margin-bottom:6px}
+    .level-card p{line-height:1.45}
+    .level-card .icon{font-size:2.4rem;margin-bottom:12px}
+    .bronze{background:linear-gradient(135deg,#bb8540,#dfb36c)}
+    .silver{background:linear-gradient(135deg,#557fb5,#89b0e6)}
+    .gold{background:linear-gradient(135deg,#1f7f77,#52b6a5)}
+    .level-card:after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;background:rgba(255,255,255,.12);border-radius:50%}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .small{font-size:.92rem}
+    .instruction{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+    .formula{
+      background:#f4f9ff;border:2px dashed #c8ddfb;padding:14px 16px;border-radius:18px;font-size:1.08rem;font-weight:700;color:var(--navy)
+    }
+    .stage-grid{grid-template-columns:1.1fr .9fr;align-items:start}
+    .center{text-align:center}
+    .shape-panel{background:linear-gradient(180deg,#fcfeff,#f4f9ff);border:2px solid #dae7f6;border-radius:26px;padding:18px;position:relative;min-height:410px}
+    svg{max-width:100%;height:auto;display:block}
+    .dropzone{
+      fill:#ffffff;stroke:#a9bfdc;stroke-dasharray:7 7;stroke-width:3;rx:16;ry:16;
+    }
+    .dropzone.correct{fill:#ebfff4;stroke:#31b879;stroke-dasharray:none}
+    .dropzone.wrong{fill:#fff2f2;stroke:#de5858}
+    .draggables{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+    .drag-item{
+      padding:12px 18px;border-radius:16px;background:#fff;border:2px solid #d7e3f3;box-shadow:0 6px 14px rgba(0,0,0,.06);
+      cursor:grab;font-weight:700;user-select:none;
+    }
+    .drag-item.used{opacity:.45;pointer-events:none}
+    .hint-list{display:grid;gap:10px;margin-top:14px}
+    .hint{padding:12px 14px;background:#f7fbff;border:1px solid #dde9f8;border-radius:14px}
+    .feedback{margin-top:14px;padding:14px 16px;border-radius:16px;font-weight:700;display:none}
+    .feedback.show{display:block}
+    .feedback.ok{background:#ebfff4;color:#137a50;border:1px solid #bce9d3}
+    .feedback.bad{background:#fff2f2;color:#b23d3d;border:1px solid #f0c3c3}
+    .side-tags{display:grid;gap:14px}
+    .side-box{padding:16px;border-radius:18px;color:#fff}
+    .blue{background:linear-gradient(135deg,#2d6cdf,#5f96ef)}
+    .green{background:linear-gradient(135deg,#2aa676,#60c497)}
+    .red{background:linear-gradient(135deg,#d94b4b,#ef7a7a)}
+    .step-card{border:2px solid #d7e3f3;border-radius:18px;padding:16px;background:#fff}
+    .step-card.active{border-color:#7ba8eb;box-shadow:0 0 0 4px rgba(45,108,223,.08)}
+    .step-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+    .math-display{font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+    .tiles{display:flex;gap:10px;flex-wrap:wrap}
+    .tile{padding:10px 14px;border-radius:14px;background:#f3f8ff;border:2px solid #d7e3f3;font-weight:800;cursor:pointer}
+    .tile:hover{background:#e8f1ff}
+    .result-chip{display:inline-block;padding:10px 14px;border-radius:999px;background:#eef6ff;font-weight:800;color:var(--navy);margin-top:10px}
+    .locked{opacity:.5;pointer-events:none}
+    .gold-grid{grid-template-columns:1fr 1fr}
+    .scenario{
+      background:linear-gradient(180deg,#fffef8,#f8fbff);border:2px solid #e6eef8;border-radius:22px;padding:18px
+    }
+    .question-box{padding:16px;border-radius:18px;background:#f6fbff;border:2px solid #dbe8f7}
+    .options{display:grid;gap:10px;margin-top:12px}
+    .option{padding:14px 16px;border-radius:16px;background:#fff;border:2px solid #d9e6f5;cursor:pointer;font-weight:700}
+    .option.correct{border-color:#31b879;background:#ecfff5}
+    .option.wrong{border-color:#de5858;background:#fff3f3}
+    .slider-wrap{margin:18px 0}
+    input[type=range]{width:100%}
+    .metric-row{display:flex;gap:12px;flex-wrap:wrap}
+    .metric{flex:1;min-width:130px;background:#fff;border:2px solid #d9e6f5;border-radius:18px;padding:14px;text-align:center}
+    .metric .num{font-size:1.5rem;font-weight:900;color:var(--navy)}
+    .summary-grid{grid-template-columns:1fr 1fr}
+    .score-big{font-size:2.7rem;font-weight:900;color:var(--navy)}
+    .stamp{display:inline-block;padding:10px 16px;border-radius:999px;background:#ecfff5;color:#138057;font-weight:800}
+    .footer-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .sr-only{position:absolute;left:-9999px}
+    @media (max-width: 960px){
+      .top-grid,.stage-grid,.gold-grid,.summary-grid,.level-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section id="welcome" class="screen active">
+      <div class="hero">
+        <h1>Abu Dhabi Architect Studio</h1>
+        <p class="subtitle">Master the Area of Trapezoids</p>
+        <div class="badge-row">
+          <span class="badge">🏗️ Bronze • Silver • Gold</span>
+          <span class="badge">📐 Add bases → Multiply → Divide by 2</span>
+          <span class="badge">⭐ Show your progress</span>
+        </div>
+      </div>
+
+      <div class="grid top-grid">
+        <div class="card">
+          <h2>Welcome, Architect</h2>
+          <p class="muted" style="margin-top:8px">Choose your name, then complete the 3 challenges. Your progress will be shown at the top.</p>
+          <div style="margin-top:18px">
+            <label for="studentName">Choose your name</label>
+            <select id="studentName">
+              <option value="">Select your name</option>
+              <option>6A Abdulla Ahmed</option>
+              <option>6A Falah Mohamed</option>
+              <option>6A Nahyan Jumaa</option>
+              <option>6B Mohamed Abdulla</option>
+              <option>6D Khaled Fahed</option>
+              <option>6E Ahmed Zayed</option>
+              <option>6E Mohamed Hamad</option>
+              <option>6E Khalid Saleh</option>
+            </select>
+          </div>
+          <div class="footer-actions">
+            <button class="primary" id="startBtn">Start the Studio</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Today’s Learning Goal</h2>
+          <div class="hint-list">
+            <div class="hint"><strong>Bronze:</strong> Find the two bases and the height.</div>
+            <div class="hint"><strong>Silver:</strong> Calculate the area of a trapezoid correctly.</div>
+            <div class="hint"><strong>Gold:</strong> Use the formula in a real-life UAE design task.</div>
+          </div>
+          <div class="formula" style="margin-top:16px">Area = ((base 1 + base 2) ÷ 2) × height</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="screen">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>Choose Your Level</h2>
+            <p class="muted" id="helloName">Ready to learn.</p>
+          </div>
+          <button class="secondary" id="goSummary">View Report</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="progress-steps">
+            <div id="pillBronze" class="pill">Bronze</div>
+            <div id="pillSilver" class="pill">Silver</div>
+            <div id="pillGold" class="pill">Gold</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid level-grid" style="margin-top:18px">
+        <div class="level-card bronze">
+          <div class="icon">🥉</div>
+          <h3>Label the Shape</h3>
+          <p>Drag the labels to the correct parts of the trapezoid. Then click the slanted sides to mark them as <strong>not used</strong>.</p>
+          <div class="footer-actions"><button class="secondary" data-open="bronzeScreen">Start Bronze</button></div>
+        </div>
+        <div class="level-card silver">
+          <div class="icon">🥈</div>
+          <h3>Solve the Area</h3>
+          <p>Use the steps in the correct order. Add the bases, divide by 2, then multiply by the height.</p>
+          <div class="footer-actions"><button class="secondary" data-open="silverScreen">Start Silver</button></div>
+        </div>
+        <div class="level-card gold">
+          <div class="icon">🥇</div>
+          <h3>Architect Challenge</h3>
+          <p>Solve a real-life trapezoid problem for an Abu Dhabi public garden. Then explore what happens when the height changes.</p>
+          <div class="footer-actions"><button class="secondary" data-open="goldScreen">Start Gold</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bronzeScreen" class="screen">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>Bronze: Find the Architect Labels</h2>
+            <p class="muted">Drag the 3 labels. Then click both slanted sides to mark them as not used.</p>
+          </div>
+          <div class="footer-actions">
+            <button class="secondary" data-open="dashboard">Back</button>
+            <button class="primary" id="bronzeCheck">Check Bronze</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid stage-grid" style="margin-top:18px">
+        <div class="shape-panel">
+          <svg id="bronzeSvg" viewBox="0 0 760 420" aria-label="Trapezoid labeling activity">
+            <defs>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#9ab5d7" flood-opacity="0.25" />
+              </filter>
+            </defs>
+            <polygon points="170,120 560,120 650,310 90,310" fill="#eff6ff" stroke="#355b87" stroke-width="5" filter="url(#softShadow)"/>
+            <line id="slantLeft" x1="170" y1="120" x2="90" y2="310" stroke="#8b9db4" stroke-width="9" stroke-linecap="round" />
+            <line id="slantRight" x1="560" y1="120" x2="650" y2="310" stroke="#8b9db4" stroke-width="9" stroke-linecap="round" />
+            <line x1="170" y1="120" x2="560" y2="120" stroke="#2d6cdf" stroke-width="9" stroke-linecap="round" />
+            <line x1="90" y1="310" x2="650" y2="310" stroke="#2aa676" stroke-width="9" stroke-linecap="round" />
+            <line x1="300" y1="120" x2="300" y2="310" stroke="#d94b4b" stroke-width="9" stroke-linecap="round" />
+            <text x="300" y="345" text-anchor="middle" fill="#617187" font-size="20" font-weight="700">Height is straight up and down</text>
+
+            <rect id="dzTop" class="dropzone" x="305" y="28" width="120" height="48"></rect>
+            <text x="365" y="59" text-anchor="middle" fill="#617187" font-size="20" font-weight="700">Drop here</text>
+
+            <rect id="dzBottom" class="dropzone" x="310" y="348" width="140" height="48"></rect>
+            <text x="380" y="379" text-anchor="middle" fill="#617187" font-size="20" font-weight="700">Drop here</text>
+
+            <rect id="dzHeight" class="dropzone" x="463" y="180" width="130" height="48"></rect>
+            <text x="528" y="211" text-anchor="middle" fill="#617187" font-size="20" font-weight="700">Drop here</text>
+          </svg>
+          <div class="draggables">
+            <div class="drag-item" draggable="true" data-label="Base 1">Base 1</div>
+            <div class="drag-item" draggable="true" data-label="Base 2">Base 2</div>
+            <div class="drag-item" draggable="true" data-label="Height">Height</div>
+          </div>
+        </div>
+
+        <div class="side-tags">
+          <div class="side-box blue"><strong>Blue side:</strong> This is a base.</div>
+          <div class="side-box green"><strong>Green side:</strong> This is a base.</div>
+          <div class="side-box red"><strong>Red line:</strong> This is the height.</div>
+          <div class="formula">Do <strong>not</strong> use the slanted sides for area.</div>
+          <div id="bronzeFeedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="silverScreen" class="screen">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>Silver: Build the Formula</h2>
+            <p class="muted">Follow the steps in the correct order. One step at a time.</p>
+          </div>
+          <div class="footer-actions">
+            <button class="secondary" data-open="dashboard">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid stage-grid" style="margin-top:18px">
+        <div class="card">
+          <div class="instruction">Use: Base 1 = 6 m, Base 2 = 12 m, Height = 9 m</div>
+          <div class="formula">Area = (a + b) × h ÷ 2</div>
+          <div class="hint-list" style="margin-top:16px">
+            <div id="step1Card" class="step-card active">
+              <div class="math-display">Step 1: 6 + 12 = ?</div>
+              <div class="tiles" id="tiles1">
+                <button class="tile" data-step="1" data-value="16">16</button>
+                <button class="tile" data-step="1" data-value="18">18</button>
+                <button class="tile" data-step="1" data-value="20">20</button>
+              </div>
+              <div id="result1" class="result-chip">Choose the correct answer</div>
+            </div>
+            <div id="step2Card" class="step-card locked">
+              <div class="math-display">Step 2: 18 ÷ 2 = ?</div>
+              <div class="tiles" id="tiles2">
+                <button class="tile" data-step="2" data-value="9">9</button>
+                <button class="tile" data-step="2" data-value="8">8</button>
+                <button class="tile" data-step="2" data-value="12">12</button>
+              </div>
+              <div id="result2" class="result-chip">Finish Step 1 first</div>
+            </div>
+            <div id="step3Card" class="step-card locked">
+              <div class="math-display">Step 3: 9 × 9 = ?</div>
+              <div class="tiles" id="tiles3">
+                <button class="tile" data-step="3" data-value="81">81</button>
+                <button class="tile" data-step="3" data-value="72">72</button>
+                <button class="tile" data-step="3" data-value="92">92</button>
+              </div>
+              <div id="result3" class="result-chip">Finish Step 2 first</div>
+            </div>
+          </div>
+          <div id="silverFeedback" class="feedback"></div>
+        </div>
+
+        <div class="card center">
+          <svg viewBox="0 0 420 340" aria-label="Trapezoid with measurements">
+            <polygon points="110,70 285,70 335,255 60,255" fill="#f2f7ff" stroke="#2a4f78" stroke-width="5"/>
+            <line x1="110" y1="70" x2="285" y2="70" stroke="#2d6cdf" stroke-width="8" stroke-linecap="round"/>
+            <line x1="60" y1="255" x2="335" y2="255" stroke="#2aa676" stroke-width="8" stroke-linecap="round"/>
+            <line x1="175" y1="70" x2="175" y2="255" stroke="#d94b4b" stroke-width="8" stroke-linecap="round"/>
+            <text x="195" y="60" fill="#2d6cdf" font-size="22" font-weight="800">6 m</text>
+            <text x="160" y="286" fill="#2aa676" font-size="22" font-weight="800">12 m</text>
+            <text x="187" y="170" fill="#d94b4b" font-size="22" font-weight="800">9 m</text>
+          </svg>
+          <div class="hint-list">
+            <div class="hint"><strong>Step 1:</strong> Add the bases.</div>
+            <div class="hint"><strong>Step 2:</strong> Divide the sum by 2.</div>
+            <div class="hint"><strong>Step 3:</strong> Multiply by the height.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="goldScreen" class="screen">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>Gold: Abu Dhabi Garden Challenge</h2>
+            <p class="muted">Solve the real-life task. Then move the height slider and watch the area change.</p>
+          </div>
+          <div class="footer-actions">
+            <button class="secondary" data-open="dashboard">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gold-grid" style="margin-top:18px">
+        <div class="scenario">
+          <div class="instruction">A public garden needs a trapezoid shade.</div>
+          <div class="metric-row">
+            <div class="metric"><div>Base 1</div><div class="num">5 m</div></div>
+            <div class="metric"><div>Base 2</div><div class="num">10 m</div></div>
+            <div class="metric"><div>Height</div><div class="num">4 m</div></div>
+          </div>
+          <div class="formula" style="margin-top:16px">Area = ((5 + 10) ÷ 2) × 4</div>
+          <div class="question-box" style="margin-top:16px">
+            <label for="goldArea">What is the area?</label>
+            <input id="goldArea" type="number" placeholder="Type the answer in m²" />
+            <div class="footer-actions">
+              <button class="primary" id="goldCheckArea">Check Area</button>
+            </div>
+          </div>
+          <div class="question-box" style="margin-top:16px">
+            <div><strong>Which height gives the bigger area?</strong></div>
+            <div class="options" id="goldOptions">
+              <div class="option" data-answer="height">The bigger height gives the bigger area.</div>
+              <div class="option" data-answer="same">The area stays the same.</div>
+              <div class="option" data-answer="smaller">The smaller height gives the bigger area.</div>
+            </div>
+          </div>
+          <div id="goldFeedback" class="feedback"></div>
+        </div>
+
+        <div class="scenario center">
+          <svg id="goldSvg" viewBox="0 0 460 360" aria-label="Dynamic trapezoid">
+            <rect x="40" y="285" width="380" height="34" fill="#d6efd8" rx="12"/>
+            <text x="230" y="308" text-anchor="middle" font-size="18" font-weight="700" fill="#2c724a">Public Garden</text>
+            <polygon id="goldTrap" points="130,160 250,160 300,280 80,280" fill="#f5f9ff" stroke="#27547e" stroke-width="5"/>
+            <line id="goldHeightLine" x1="190" y1="160" x2="190" y2="280" stroke="#d94b4b" stroke-width="8" stroke-linecap="round"/>
+            <line x1="130" y1="160" x2="250" y2="160" stroke="#2d6cdf" stroke-width="8" stroke-linecap="round"/>
+            <line x1="80" y1="280" x2="300" y2="280" stroke="#2aa676" stroke-width="8" stroke-linecap="round"/>
+            <text x="186" y="145" text-anchor="middle" fill="#2d6cdf" font-size="20" font-weight="800">5 m</text>
+            <text x="190" y="335" text-anchor="middle" fill="#2aa676" font-size="20" font-weight="800">10 m</text>
+            <text id="heightText" x="205" y="225" fill="#d94b4b" font-size="20" font-weight="800">4 m</text>
+          </svg>
+          <div class="slider-wrap">
+            <label for="heightSlider">Change the height</label>
+            <input id="heightSlider" type="range" min="2" max="10" value="4" />
+          </div>
+          <div class="metric-row">
+            <div class="metric"><div>Height</div><div id="sliderHeight" class="num">4 m</div></div>
+            <div class="metric"><div>Area</div><div id="sliderArea" class="num">30 m²</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summaryScreen" class="screen">
+      <div class="hero">
+        <h1>Architect Report</h1>
+        <p class="subtitle">Your progress and success criteria</p>
+      </div>
+      <div class="grid summary-grid" style="margin-top:18px">
+        <div class="card">
+          <h2 id="reportName">Student: —</h2>
+          <div class="score-big" id="scoreBig">0 / 3</div>
+          <div class="muted">Levels completed</div>
+          <div class="hint-list" style="margin-top:18px">
+            <div class="hint" id="sumBronze">Bronze: Not complete yet</div>
+            <div class="hint" id="sumSilver">Silver: Not complete yet</div>
+            <div class="hint" id="sumGold">Gold: Not complete yet</div>
+          </div>
+          <div class="footer-actions">
+            <button class="secondary" data-open="dashboard">Back to Levels</button>
+            <button class="primary" id="resetAll">Reset Progress</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Success Criteria Check</h2>
+          <div class="hint-list">
+            <div class="hint"><strong>Bronze:</strong> <span id="criteriaBronze">Needs practice</span></div>
+            <div class="hint"><strong>Silver:</strong> <span id="criteriaSilver">Needs practice</span></div>
+            <div class="hint"><strong>Gold:</strong> <span id="criteriaGold">Needs practice</span></div>
+          </div>
+          <div style="margin-top:18px">
+            <span id="masteryStamp" class="stamp" style="display:none">Mastery Building</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      name: '',
+      bronzeDone: false,
+      silverDone: false,
+      goldDone: false,
+      bronze: { top: false, bottom: false, height: false, slantLeft: false, slantRight: false },
+      silver: { step1: false, step2: false, step3: false },
+      gold: { area: false, reasoning: false }
+    };
+
+    const screens = document.querySelectorAll('.screen');
+    function showScreen(id){
+      screens.forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if(id === 'summaryScreen') renderSummary();
+    }
+
+    document.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => showScreen(btn.dataset.open));
+    });
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const sel = document.getElementById('studentName');
+      if(!sel.value){ alert('Please choose your name first.'); return; }
+      state.name = sel.value;
+      document.getElementById('helloName').textContent = `Welcome, ${state.name}. Choose a level.`;
+      showScreen('dashboard');
+      updateProgress();
+    });
+
+    document.getElementById('goSummary').addEventListener('click',()=>showScreen('summaryScreen'));
+
+    function updateProgress(){
+      const done = [state.bronzeDone, state.silverDone, state.goldDone].filter(Boolean).length;
+      document.getElementById('progressBar').style.width = `${(done/3)*100}%`;
+      document.getElementById('pillBronze').classList.toggle('done', state.bronzeDone);
+      document.getElementById('pillSilver').classList.toggle('done', state.silverDone);
+      document.getElementById('pillGold').classList.toggle('done', state.goldDone);
+    }
+
+    // Bronze drag/drop
+    let dragged = null;
+    document.querySelectorAll('.drag-item').forEach(item => {
+      item.addEventListener('dragstart', e => { dragged = item; });
+    });
+    const dzMap = {
+      dzTop:'Base 1',
+      dzBottom:'Base 2',
+      dzHeight:'Height'
+    };
+    Object.keys(dzMap).forEach(id => {
+      const dz = document.getElementById(id);
+      dz.addEventListener('dragover', e => e.preventDefault());
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        if(!dragged) return;
+        const correct = dzMap[id] === dragged.dataset.label;
+        dz.classList.remove('wrong');
+        if(correct){
+          dz.classList.add('correct');
+          const label = dragged.dataset.label;
+          const textX = id === 'dzTop' ? 365 : id === 'dzBottom' ? 380 : 528;
+          const textY = id === 'dzTop' ? 59 : id === 'dzBottom' ? 379 : 211;
+          const old = document.getElementById(id + 'Text');
+          if(old) old.remove();
+          const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+          t.setAttribute('id', id + 'Text');
+          t.setAttribute('x', textX); t.setAttribute('y', textY);
+          t.setAttribute('text-anchor','middle');
+          t.setAttribute('fill','#143a63');
+          t.setAttribute('font-size','22');
+          t.setAttribute('font-weight','800');
+          t.textContent = label;
+          document.getElementById('bronzeSvg').appendChild(t);
+          dragged.classList.add('used');
+          if(id==='dzTop') state.bronze.top = true;
+          if(id==='dzBottom') state.bronze.bottom = true;
+          if(id==='dzHeight') state.bronze.height = true;
+        } else {
+          dz.classList.add('wrong');
+        }
+      });
+    });
+
+    function markSlant(id,key){
+      const line = document.getElementById(id);
+      line.style.stroke = '#d94b4b';
+      line.style.strokeDasharray = '10 10';
+      state.bronze[key] = true;
+    }
+    document.getElementById('slantLeft').addEventListener('click', ()=>markSlant('slantLeft','slantLeft'));
+    document.getElementById('slantRight').addEventListener('click', ()=>markSlant('slantRight','slantRight'));
+
+    document.getElementById('bronzeCheck').addEventListener('click', () => {
+      const box = document.getElementById('bronzeFeedback');
+      const ok = state.bronze.top && state.bronze.bottom && state.bronze.height && state.bronze.slantLeft && state.bronze.slantRight;
+      box.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+      if(ok){
+        box.textContent = 'Excellent. You identified both bases, the height, and the sides we do not use.';
+        state.bronzeDone = true;
+        updateProgress();
+      } else {
+        box.textContent = 'Check again. You need Base 1, Base 2, Height, and both slanted sides marked as not used.';
+      }
+    });
+
+    // Silver logic
+    document.querySelectorAll('.tile').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        const step = btn.dataset.step;
+        const value = btn.dataset.value;
+        if(step === '1'){
+          if(value === '18'){
+            state.silver.step1 = true;
+            document.getElementById('result1').textContent = 'Correct: 6 + 12 = 18';
+            document.getElementById('step1Card').classList.remove('active');
+            document.getElementById('step2Card').classList.remove('locked');
+            document.getElementById('step2Card').classList.add('active');
+            silverFeedback('Great. First add the bases.', true);
+          } else silverFeedback('Try again. Add the two bases first.', false);
+        }
+        if(step === '2' && state.silver.step1){
+          if(value === '9'){
+            state.silver.step2 = true;
+            document.getElementById('result2').textContent = 'Correct: 18 ÷ 2 = 9';
+            document.getElementById('step2Card').classList.remove('active');
+            document.getElementById('step3Card').classList.remove('locked');
+            document.getElementById('step3Card').classList.add('active');
+            silverFeedback('Well done. Now multiply by the height.', true);
+          } else silverFeedback('Not yet. Divide the sum of the bases by 2.', false);
+        }
+        if(step === '3' && state.silver.step2){
+          if(value === '81'){
+            state.silver.step3 = true;
+            document.getElementById('result3').textContent = 'Correct: 9 × 9 = 81 m²';
+            document.getElementById('step3Card').classList.remove('active');
+            silverFeedback('Excellent. You solved the trapezoid area correctly.', true);
+            state.silverDone = true;
+            updateProgress();
+          } else silverFeedback('Check again. Multiply 9 by 9.', false);
+        }
+      });
+    });
+    function silverFeedback(text, ok){
+      const box = document.getElementById('silverFeedback');
+      box.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+      box.textContent = text;
+    }
+
+    // Gold logic
+    document.getElementById('goldCheckArea').addEventListener('click', ()=>{
+      const val = Number(document.getElementById('goldArea').value);
+      if(val === 30){
+        state.gold.area = true;
+        goldFeedback('Correct. The area is 30 m².', true);
+        checkGoldDone();
+      } else {
+        goldFeedback('Try again. Add the bases, divide by 2, then multiply by the height.', false);
+      }
+    });
+    document.querySelectorAll('#goldOptions .option').forEach(opt => {
+      opt.addEventListener('click', ()=>{
+        document.querySelectorAll('#goldOptions .option').forEach(o=>o.classList.remove('correct','wrong'));
+        if(opt.dataset.answer === 'height'){
+          opt.classList.add('correct');
+          state.gold.reasoning = true;
+          goldFeedback('Yes. A bigger height gives a bigger area when the bases stay the same.', true);
+          checkGoldDone();
+        } else {
+          opt.classList.add('wrong');
+          goldFeedback('Not this one. Watch the slider and see how the area changes.', false);
+        }
+      });
+    });
+    function goldFeedback(text, ok){
+      const box = document.getElementById('goldFeedback');
+      box.className = 'feedback show ' + (ok ? 'ok' : 'bad');
+      box.textContent = text;
+    }
+    function checkGoldDone(){
+      if(state.gold.area && state.gold.reasoning){
+        state.goldDone = true;
+        updateProgress();
+      }
+    }
+
+    // Slider dynamic trapezoid
+    const slider = document.getElementById('heightSlider');
+    slider.addEventListener('input', ()=>{
+      const h = Number(slider.value);
+      document.getElementById('sliderHeight').textContent = `${h} m`;
+      const area = (((5+10) / 2) * h);
+      document.getElementById('sliderArea').textContent = `${area} m²`;
+      const topY = 280 - (h*20);
+      document.getElementById('goldTrap').setAttribute('points', `130,${topY} 250,${topY} 300,280 80,280`);
+      document.getElementById('goldHeightLine').setAttribute('y1', topY);
+      document.getElementById('goldHeightLine').setAttribute('y2', 280);
+      document.getElementById('heightText').setAttribute('y', ((topY+280)/2));
+      document.getElementById('heightText').textContent = `${h} m`;
+    });
+
+    // Summary
+    function renderSummary(){
+      document.getElementById('reportName').textContent = `Student: ${state.name || '—'}`;
+      const count = [state.bronzeDone, state.silverDone, state.goldDone].filter(Boolean).length;
+      document.getElementById('scoreBig').textContent = `${count} / 3`;
+      document.getElementById('sumBronze').textContent = `Bronze: ${state.bronzeDone ? 'Complete ✅' : 'Not complete yet'}`;
+      document.getElementById('sumSilver').textContent = `Silver: ${state.silverDone ? 'Complete ✅' : 'Not complete yet'}`;
+      document.getElementById('sumGold').textContent = `Gold: ${state.goldDone ? 'Complete ✅' : 'Not complete yet'}`;
+      document.getElementById('criteriaBronze').textContent = state.bronzeDone ? 'I can identify the bases and height.' : 'Needs practice';
+      document.getElementById('criteriaSilver').textContent = state.silverDone ? 'I can calculate the area.' : 'Needs practice';
+      document.getElementById('criteriaGold').textContent = state.goldDone ? 'I can solve a real-life problem.' : 'Needs practice';
+      document.getElementById('masteryStamp').style.display = count > 0 ? 'inline-block' : 'none';
+      document.getElementById('masteryStamp').textContent = count === 3 ? 'Strong Mastery' : 'Mastery Building';
+    }
+
+    document.getElementById('resetAll').addEventListener('click', ()=> location.reload());
+  </script>
+</body>
+</html>
